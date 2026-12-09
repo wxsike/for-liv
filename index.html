@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10090d">
+<title>For Liv — A Love Letter</title>
+<style>
+:root{--bg:#10090d;--wine:#4b101f;--rose:#c47b87;--cream:#f2e8df;--muted:#b9a5a5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#35101e 0%,#160b11 42%,#090709 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");z-index:5}
+main{width:min(920px,92%);margin:auto}
+
+/* NINE LITTLE WISHES GAME */
+.game-screen{
+  min-height:100vh;
+  min-height:100svh;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:24px 15px;
+  position:relative;
+}
+.game-screen .eyebrow{font:10px/1.6 Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--rose)}
+.game-title{font-size:clamp(2.5rem,8vw,4.5rem);font-weight:400;margin:20px 0 12px}
+.game-title em{color:#d99aa3;font-weight:400}
+.game-description{color:#cbb7b5;font-size:1.05rem;line-height:1.7;max-width:440px;margin:0 auto 25px}
+.birthday-game{
+  width:100%;
+  max-width:540px;
+  padding:25px 18px;
+  background:linear-gradient(145deg,#211019,#10090d);
+  border:1px solid #70404c;
+  border-radius:12px;
+  box-shadow:0 15px 45px #0008;
+}
+.game-count{
+  color:#d99aa3;
+  font-size:19px;
+  letter-spacing:4px;
+  margin:10px 0 20px;
+}
+.game-arena{
+  height:190px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:2px solid #9b5968;
+  background:radial-gradient(ellipse,#351522,#160c11 75%);
+  border-radius:8px;
+  cursor:pointer;
+  touch-action:manipulation;
+  outline:none;
+}
+.cat{
+  position:absolute;
+  bottom:9px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:68px;
+  line-height:1;
+  user-select:none;
+}
+.cat.jump{animation:catHop .55s ease-in-out}
+.cat-hat{
+  position:absolute;
+  top:-17px;
+  left:43%;
+  font-size:29px;
+  transform:rotate(-12deg);
+}
+@keyframes catHop{
+  0%{transform:translate(-50%,0)}
+  45%{transform:translate(-50%,-105px) rotate(-8deg)}
+  75%{transform:translate(-50%,-65px) rotate(8deg)}
+  100%{transform:translate(-50%,0)}
+}
+.game-button{
+  margin-top:22px;
+  padding:13px 28px;
+  border:1px solid #bd7887;
+  border-radius:30px;
+  color:#f2e8df;
+  background:#4b101f;
+  font-family:Georgia,serif;
+  font-size:15px;
+  cursor:pointer;
+}
+.game-button:hover{background:#702039}
+.game-reward{
+  display:none;
+  margin-top:20px;
+  padding:18px;
+  border-top:1px solid #70404c;
+  color:#e8c2c8;
+  line-height:1.8;
+}
+.game-reward.show{display:block;animation:rewardAppear 1s ease}
+@keyframes rewardAppear{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+#birthdayContent{display:none}
+#birthdayFooter{display:none}
+
+.eyebrow{font:10px/1.6 Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--rose)}
+.hero{min-height:94vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 0 55px;position:relative}
+h1{font-weight:400;font-size:clamp(3.2rem,10vw,7.8rem);line-height:.9;letter-spacing:-.055em;margin:25px 0 20px}
+h1 em{font-weight:400;color:#d99aa3}
+.sub{font-size:clamp(1rem,2.5vw,1.2rem);color:#d8c6c1;letter-spacing:.05em}
+.rule{width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--rose),transparent);margin:28px auto}
+.scroll{position:absolute;bottom:26px;color:#987d83;font:9px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase}
+.scroll:after{content:"";display:block;width:1px;height:34px;background:#80515d;margin:12px auto 0}
+section{padding:70px 0}
+.kicker{text-align:center;color:var(--rose);font:10px Arial,sans-serif;letter-spacing:.35em;text-transform:uppercase;margin-bottom:18px}
+h2{text-align:center;font-size:clamp(2rem,6vw,3.6rem);font-weight:400;margin:0 0 26px}
+.video-frame{max-width:680px;margin:0 auto;border:1px solid #70404c;padding:9px;background:#160c11;box-shadow:0 22px 70px #0009;position:relative}
+.video-frame:before,.video-frame:after{content:"✦";position:absolute;color:#d39aa2;font-size:16px;top:-12px}
+.video-frame:before{left:18px}.video-frame:after{right:18px}
+video{display:block;width:100%;max-height:72vh;background:#080608;object-fit:contain}
+.video-note{text-align:center;color:#9d8589;font:10px Arial,sans-serif;letter-spacing:.16em;margin-top:16px}
+.letter{max-width:680px;margin:auto;text-align:center;font-size:clamp(1.12rem,2.7vw,1.35rem);line-height:1.95;color:#e4d5d0}
+.letter p{margin:0 0 22px}
+.letter .accent{color:#d99aa3;font-style:italic}
+.quote{border-top:1px solid #59313c;border-bottom:1px solid #59313c;padding:48px 15px;margin:24px auto;text-align:center;max-width:700px}
+.quote p{font-size:clamp(1.5rem,4vw,2.5rem);line-height:1.35;margin:0;font-style:italic}
+.smallcaps{font:10px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#b9828c;margin-top:22px}
+.closing{text-align:center;padding:80px 0 105px}
+.closing h2{font-size:clamp(2.5rem,8vw,5rem);margin-bottom:16px}
+.closing p{color:#cbb7b5;font-size:1.1rem}
+.heart{color:#bd6879;font-size:25px;display:block;margin:25px}
+footer{text-align:center;padding:20px;color:#705c62;font:9px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase}
+.fade{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
+.fade.visible{opacity:1;transform:none}
+@media(max-width:600px){
+  .hero{min-height:88vh}
+  .video-frame{padding:6px}
+  section{padding:55px 0}
+  .letter{line-height:1.8}
+  .birthday-game{padding:20px 13px}
+}
+
+/* THE BIRTHDAY PORTAL */
+.portal-section{
+  padding:75px 15px 90px;
+  text-align:center;
+  border-top:1px solid #59313c;
+}
+.portal-section h2{
+  font-size:clamp(2.2rem,7vw,3.8rem);
+}
+.portal-intro{
+  color:#cbb7b5;
+  line-height:1.8;
+  max-width:500px;
+  margin:0 auto 25px;
+}
+.portal-button,.dream-create{
+  padding:15px 30px;
+  border:1px solid #bd7887;
+  border-radius:30px;
+  color:#f2e8df;
+  background:#4b101f;
+  font-family:Georgia,serif;
+  font-size:15px;
+  cursor:pointer;
+  transition:.3s;
+}
+.portal-button:hover,.dream-create:hover{
+  background:#702039;
+  transform:translateY(-2px);
+}
+.portal-panel{
+  max-width:650px;
+  margin:35px auto 0;
+  padding:25px 18px;
+  border:1px solid #70404c;
+  border-radius:12px;
+  background:linear-gradient(145deg,#211019,#10090d);
+  animation:rewardAppear 1s ease;
+}
+.portal-panel[hidden]{display:none}
+.dream-question{
+  margin:28px 0;
+}
+.dream-question h3{
+  color:#d99aa3;
+  font-weight:400;
+  font-size:1.35rem;
+}
+.dream-options{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin-top:15px;
+}
+.dream-option{
+  padding:11px 15px;
+  border:1px solid #70404c;
+  border-radius:25px;
+  color:#e4d5d0;
+  background:#160c11;
+  font-family:Georgia,serif;
+  cursor:pointer;
+}
+.dream-option.selected{
+  background:#702039;
+  border-color:#d99aa3;
+  color:white;
+}
+.dream-create:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+  transform:none;
+}
+.dream-result{
+  display:none;
+  margin-top:28px;
+  padding:25px 15px;
+  border-top:1px solid #70404c;
+  color:#e8c2c8;
+  line-height:1.9;
+}
+.dream-result.show{
+  display:block;
+  animation:rewardAppear 1s ease;
+}
+.dream-result h3{
+  font-size:1.8rem;
+  font-weight:400;
+  color:#d99aa3;
+}
+</style>
+</head>
+<body>
+
+<main>
+
+  <!-- THE GAME: FIRST THING LIV SEES -->
+  <section class="game-screen" id="gameScreen">
+    <div class="eyebrow">A tiny birthday challenge</div>
+    <h2 class="game-title">Nine Little <em>Wishes.</em></h2>
+    <p class="game-description">
+      Before your birthday surprise, there's one little mission.
+      Help this little birthday kitty make nine wishes. ♥
+    </p>
+
+    <div class="birthday-game">
+      <div class="eyebrow">Make a wish, beautiful</div>
+      <div class="game-count">
+        <span id="jumpCount">0</span> / 9 WISHES
+      </div>
+
+      <div class="game-arena" id="gameArena" tabindex="0" role="button" aria-label="Tap to make the cat jump">
+        <div class="cat" id="birthdayCat">
+          <span class="cat-hat">🎉</span>
+          🐈‍⬛
+        </div>
+      </div>
+
+      <button class="game-button" id="jumpButton" type="button">
+        Make a wish ♥
+      </button>
+
+      <div class="game-reward" id="gameReward">
+        Nine wishes made. And now, my love, your surprise awaits. ♥
+      </div>
+    </div>
+
+    <div class="smallcaps">A little game, made just for you</div>
+  </section>
+
+  <!-- THE ORIGINAL BIRTHDAY PAGE: LOCKED UNTIL NINE JUMPS -->
+  <div id="birthdayContent">
+
+    <header class="hero">
+      <div class="eyebrow">A little something, just for you</div>
+      <h1>To my <em>love.</em></h1>
+      <div class="sub">Today, the world gets to celebrate you.</div>
+      <div class="rule"></div>
+      <div class="eyebrow">Happy birthday, Liv</div>
+      <div class="scroll">A letter for you</div>
+    </header>
+
+    <section class="fade">
+      <div class="kicker">A moment I wanted to keep</div>
+      <h2>Look at you, <em style="color:#d99aa3">beautiful.</em></h2>
+      <div class="video-frame">
+        <!-- VIDEO GOES HERE: replace assets/her-video.mp4 with your own video,
+             keeping the exact filename, or change the src below to your filename. -->
+        <video controls playsinline preload="metadata" poster="">
+          <source src="assets/her-video.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <div class="video-note">A little piece of you, kept close</div>
+    </section>
+
+    <section class="fade">
+      <div class="kicker">A few words from me</div>
+      <h2>My gratitude, <em style="color:#d99aa3">unspoken no more.</em></h2>
+      <div class="letter">
+        <p>My love,</p>
+        <p>Today isn't just about another year of your life. It's about celebrating the person you are  the heart you carry, the light you bring into ordinary moments, and all the little things that make you <span class="accent">so wonderfully you.</span></p>
+        <p>Thank you for letting me into your world. For the laughter, the softness, the random moments, the conversations, and the way even the simplest time with you can become something I want to remember.</p>
+        <p>I’m grateful for your patience, your affection, your honesty, and for the chance to keep learning you. I don't take your presence in my life for granted. I hope you always feel appreciated, cherished, respected, and free to be every version of yourself around me.</p>
+        <p>I may not get every word or every moment perfect, but my gratitude for you is real. I want to keep showing it not only in grand gestures, but in the little ways, consistently.</p>
+        <p class="accent">You deserve a year that is gentle with your heart, generous with its joy, and full of reasons to smile.</p>
+        <p>Happy birthday, MY LOVE. I'm so glad you exist  and even more glad our paths found their way back to each other.</p>
+        <p>With all my love,<br><span class="accent">Your man.</span></p>
+      </div>
+    </section>
+
+    <section class="fade">
+      <div class="quote">
+        <p>If I had to choose a thousand times, I'd still be grateful that one of those choices led me to you.</p>
+        <div class="smallcaps">Always a little more, every day</div>
+      </div>
+    </section>
+
+    <section class="closing fade">
+      <div class="kicker">And one last thing</div>
+      <h2>Keep being <em style="color:#d99aa3">you.</em></h2>
+      <p>The world is better with you in it.</p>
+      <span class="heart">♥</span>
+      <div class="eyebrow">Happy birthday, my love</div>
+    </section>
+
+
+<section class="portal-section">
+  <div class="kicker">A secret little surprise</div>
+  <h2>Your own little <em style="color:#d99aa3">world.</em></h2>
+  <p class="portal-intro">
+    I have one more little adventure waiting for you.
+    Curious? Step inside, birthday girl. ♥
+  </p>
+
+  <button class="portal-button" id="portalButton">
+    Enter your little world ✦
+  </button>
+
+  <div class="portal-panel" id="portalPanel" hidden>
+    <div class="eyebrow">Your birthday, your rules</div>
+    <h2>Let's dream a little.</h2>
+    <p class="portal-intro">
+      If you could have absolutely any birthday,
+      what would your perfect day look like?
+    </p>
+
+    <div class="dream-question">
+      <h3>01. Pick your birthday mood</h3>
+      <div class="dream-options">
+        <button class="dream-option" data-group="mood" data-choice="A cosy princess day">👑 Cosy princess day</button>
+        <button class="dream-option" data-group="mood" data-choice="A spontaneous adventure">🌍 Spontaneous adventure</button>
+        <button class="dream-option" data-group="mood" data-choice="Luxury treatment">✨ Luxury treatment</button>
+        <button class="dream-option" data-group="mood" data-choice="Chaotic fun">🎉 Chaotic fun</button>
+      </div>
+    </div>
+
+    <div class="dream-question">
+      <h3>02. What is the birthday treat?</h3>
+      <div class="dream-options">
+        <button class="dream-option" data-group="treat" data-choice="Cake and sweet treats">🎂 Cake and treats</button>
+        <button class="dream-option" data-group="treat" data-choice="Flowers everywhere">🌹 Flowers everywhere</button>
+        <button class="dream-option" data-group="treat" data-choice="A shopping spree">🛍️ Shopping spree</button>
+        <button class="dream-option" data-group="treat" data-choice="Delicious food">🍓 Delicious food</button>
+        <button class="dream-option" data-group="treat" data-choice="Absolutely everything">💅 Absolutely everything</button>
+      </div>
+    </div>
+
+    <div class="dream-question">
+      <h3>03. Who gets to share the day?</h3>
+      <div class="dream-options">
+        <button class="dream-option" data-group="company" data-choice="My favourite people">🥂 My favourite people</button>
+        <button class="dream-option" data-group="company" data-choice="Just me, myself and I">🦋 Just me, myself and I</button>
+        <button class="dream-option" data-group="company" data-choice="Someone special">❤️ Someone special</button>
+      </div>
+    </div>
+
+    <button class="dream-create" id="dreamCreate" disabled>
+      Create my dream birthday ✨
+    </button>
+
+    <div class="dream-result" id="dreamResult">
+      <div class="eyebrow">A birthday made for you</div>
+      <h3>Your perfect little day ♥</h3>
+      <p id="dreamSummary"></p>
+      <p>
+        And whatever your dream birthday looks like,
+        I hope life gives you countless reasons to feel
+        loved, celebrated and happy.
+      </p>
+      <p style="color:#d99aa3;font-style:italic">
+        You deserve all the beautiful things, my love.
+      </p>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer id="birthdayFooter">Made with love · Just for Liv</footer>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="backgroundMusic" loop preload="auto">
+  <source src="assets/Religion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+
+document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+
+// NINE LITTLE WISHES GAME
+const cat=document.getElementById('birthdayCat');
+const jumpButton=document.getElementById('jumpButton');
+const arena=document.getElementById('gameArena');
+const counter=document.getElementById('jumpCount');
+const reward=document.getElementById('gameReward');
+const gameScreen=document.getElementById('gameScreen');
+const birthdayContent=document.getElementById('birthdayContent');
+const birthdayFooter=document.getElementById('birthdayFooter');
+
+let wishes=0;
+let jumping=false;
+
+// BACKGROUND MUSIC
+const backgroundMusic=document.getElementById('backgroundMusic');
+const birthdayVideo=document.querySelector('video');
+let musicStarted=false;
+
+function startBackgroundMusic(){
+  if(musicStarted) return;
+
+  backgroundMusic.volume=0.35;
+
+  backgroundMusic.play().then(()=>{
+    musicStarted=true;
+  }).catch(error=>{
+    console.log('Music playback needs another user interaction.');
+  });
+}
+
+// Pause the music while the birthday video is playing
+birthdayVideo.addEventListener('play',()=>{
+  backgroundMusic.pause();
+});
+
+// Resume the music when the video is paused
+birthdayVideo.addEventListener('pause',()=>{
+  if(musicStarted){
+    backgroundMusic.play().catch(()=>{});
+  }
+});
+
+// Resume the music when the video finishes
+birthdayVideo.addEventListener('ended',()=>{
+  if(musicStarted){
+    backgroundMusic.play().catch(()=>{});
+  }
+});
+
+function makeWish(){
+  if(jumping || wishes>=9) return;
+
+  // Start music on the first interaction (required by browser autoplay rules)
+  startBackgroundMusic();
+
+  jumping=true;
+  wishes++;
+
+  counter.textContent=wishes;
+
+  // Restart the jump animation
+  cat.classList.remove('jump');
+  void cat.offsetWidth;
+  cat.classList.add('jump');
+}
+
+cat.addEventListener('animationend',()=>{
+  jumping=false;
+  cat.classList.remove('jump');
+
+  if(wishes===9){
+    reward.classList.add('show');
+    jumpButton.textContent='Nine wishes made ♥';
+    jumpButton.disabled=true;
+    arena.style.cursor='default';
+
+    // Unlock the original birthday page
+    setTimeout(()=>{
+      gameScreen.style.display='none';
+      birthdayContent.style.display='block';
+      birthdayFooter.style.display='block';
+      document.body.style.overflowX='hidden';
+      document.body.style.overflowY='auto';
+      window.scrollTo(0,0);
+    },1800);
+  }
+});
+
+jumpButton.addEventListener('click',makeWish);
+arena.addEventListener('click',makeWish);
+
+// Keyboard support
+arena.addEventListener('keydown',(event)=>{
+  if(event.code==='Space' || event.code==='Enter'){
+    event.preventDefault();
+    makeWish();
+  }
+});
+
+// THE BIRTHDAY PORTAL
+const portalButton=document.getElementById('portalButton');
+const portalPanel=document.getElementById('portalPanel');
+const dreamCreate=document.getElementById('dreamCreate');
+const dreamResult=document.getElementById('dreamResult');
+const dreamSummary=document.getElementById('dreamSummary');
+
+const dreamChoices={};
+
+portalButton.addEventListener('click',()=>{
+  portalPanel.hidden=false;
+  portalButton.textContent='Your little world is open ♥';
+  portalButton.disabled=true;
+  portalPanel.scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+document.querySelectorAll('.dream-option').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const group=button.dataset.group;
+
+    document.querySelectorAll(`.dream-option[data-group="${group}"]`)
+      .forEach(option=>option.classList.remove('selected'));
+
+    button.classList.add('selected');
+    dreamChoices[group]=button.dataset.choice;
+
+    dreamCreate.disabled=!(
+      dreamChoices.mood &&
+      dreamChoices.treat &&
+      dreamChoices.company
+    );
+  });
+});
+
+dreamCreate.addEventListener('click',()=>{
+  dreamSummary.textContent=
+    `Your dream birthday is ${dreamChoices.mood.toLowerCase()}, `+
+    `with ${dreamChoices.treat.toLowerCase()}, `+
+    `shared with ${dreamChoices.company.toLowerCase()}.`;
+
+  dreamResult.classList.add('show');
+  dreamCreate.textContent='Your birthday dream is ready ♥';
+  dreamCreate.disabled=true;
+
+  dreamResult.scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>
